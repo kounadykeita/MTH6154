@@ -4,14 +4,21 @@
 
 ## Summary
 
-In your own words, the main ideas of the lesson. Short sentences are fine.
+### Why money changes value over time
+Do you think £67 today will be worth the same as £67 in 21 years?
+The answer is most likely no, because:
 
-Maths is written between dollar signs. For example `$A = P(1+i)^n$` shows
-as $A = P(1+i)^n$, and a displayed formula uses double dollars:
+- Inflation may decrease your purchasing power, so your £67 won't be able to buy the same basket of makeup in 21 years.
 
-$$
-\left(1+\frac{i^{(m)}}{m}\right)^m = 1+i
-$$
+- Investing may increase your money's value, because the interest you earn will be added on top of your £67.
+
+Interest is the reason your £67 would increase in value and interest rates measure how much more.
+
+### Compound interest
+
+
+
+
 
 ## My example
 
@@ -19,10 +26,6 @@ A situation you made up (your own numbers, not the ones in the lecture
 notes), worked step by step.
 
 ## Solved exercises
-
-### Exercise 1.x (from Exercise Sheet 1)
-
-Question, then your solution.
 
 ## Spreadsheet
 
