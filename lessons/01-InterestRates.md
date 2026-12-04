@@ -77,6 +77,74 @@ $$
 
 The difference is only £2.30 over 21 years, so getting paid interest monthly versus yearly does not add as much value as you would think.
 
+### The effective rate
+How can we compare different accounts fairly? We could have the same $r$ but different amounts of interest depending on $n$. So the quoted rate doesn't tell you how much you actually earn in a year.
+
+The effective rate shows you the interest you earn in one year as a percentage of your principal. Here is the formula:
+
+$$
+r_{\text{eff}} = \frac{P\left(1+\frac{r}{n}\right)^n - P}{P}
+$$
+
+- We simplified by factoring out $P$ and cancelling it.
+
+$$
+r_{\text{eff}} = \left(1+\frac{r}{n}\right)^n - 1
+$$
+
+- We subtract 1 because the 1 in the growth factor represents your original money, so we are just left with the growth.
+
+Let's use the effective rate to compare our 2 examples.
+
+- The effective rate for 4% paid yearly.
+
+$$
+r_{\text{eff}} = \left(1+\frac{0.04}{1}\right)^{1} - 1 = 4\%
+$$
+
+- The effective rate for 4% paid monthly.
+
+$$
+r_{\text{eff}} = \left(1+\frac{0.04}{12}\right)^{12} - 1 = 4.07\%
+$$
+
+- The monthly account is slightly better by 0.07 percentage points.
+
+UK savings accounts advertise an AER (Annual Equivalent Rate) for this exact reason. It shows what you would earn in interest over a full year, factoring in compound interest.
+
+### Continuous compounding
+Suppose we get paid interest every minute, second or nanosecond. 
+
+Our $n$ will continue to grow and approaches infinity $\infty$. The growth factor approaches $e^r$ and our growth factor becomes:
+
+$$
+\lim_{n \to \infty} \left(1+\frac{r}{n}\right)^n = e^r
+$$
+
+- So after T years, our formula becomes:
+
+$$
+P e^{rT}
+$$
+
+The effective rate under continuous compounding is $e^r -1$.
+- This is the highest it can ever go for a given $r$.
+- As $n \to \infty$ the growth factor keeps increasing towards $e^r$ but it never passes it.
+- So the effective rate can never be more than $e^r -1$, however often the bank pays.
+
+Let's use our examples:
+
+| Compounding | Effective rate | £67 after 21 years |
+|---|---|---|
+| Yearly | 4% | £152.68 |
+| Monthly | 4.07% | £154.98 |
+| Continuous | 4.08% | £155.20 |
+
+- As you can see the difference between yearly and monthly is £2.30. The difference between monthly and continuous is £0.22.
+- The gaps get smaller as we approach $e^r -1$.
+
+
+
 ## My example
 
 A situation you made up (your own numbers, not the ones in the lecture
