@@ -28,7 +28,7 @@ P + rP = P(1+r)
 $$
 
 #### Interest on interest
-- In year 2, the interest is paid on the new total P(1+r), instead of your original £67 $P$.
+- In year 2, the interest is paid on the new total $P(1+r)$, instead of your original £67 $P$.
 - At the end of year 2, you'll have:
 
 $$
@@ -115,7 +115,7 @@ UK savings accounts advertise an AER (Annual Equivalent Rate) for this exact rea
 ### Continuous compounding
 Suppose we get paid interest every minute, second or nanosecond. 
 
-Our $n$ will continue to grow and approaches infinity $\infty$. The growth factor approaches $e^r$ and our growth factor becomes:
+Our $n$ will continue to grow and approaches infinity $\infty$. The growth factor approaches $e^r$:
 
 $$
 \lim_{n \to \infty} \left(1+\frac{r}{n}\right)^n = e^r
@@ -142,7 +142,6 @@ Let's use our examples:
 
 - As you can see the difference between yearly and monthly is £2.30. The difference between monthly and continuous is £0.22.
 - The gaps get smaller as we approach $e^r -1$.
-
 
 
 ## My example
