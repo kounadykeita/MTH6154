@@ -143,6 +143,48 @@ Let's use our examples:
 - As you can see the difference between yearly and monthly is £2.30. The difference between monthly and continuous is £0.22.
 - The gaps get smaller as we approach $e^r -1$.
 
+### Variable interest rates and the yield curve
+So far $r$ has been constant, but we know that in reality $r$ is constantly changing. 
+
+- Let $r=r(t)$ be the rate at time $t$. This is called the instantaneous rate, as it is the $r$ at that exact time and not over a time period.
+- With continuous compounding your balance at time $t$ is added up total rates we have so far, so the formula becomes:
+
+$$
+P \exp\left(\int_0^t r(s)\,ds\right)
+$$
+
+The yield curve $\bar{r}(t)$ is the average rate between now and time $t$:
+
+$$
+\bar{r}(t) = \frac{1}{t}\int_0^t r(s)\,ds
+$$
+
+- The yield curve tells you the single constant rate that would grow your money to the same amount by time $t$.
+
+### Inflation and real interest rates
+As we said previously, inflation can reduce our purchasing power. 
+- If your money grows by $r$ but prices grow by $i$ (inflation) and $r<i$, then the value of your money decreases.
+- Your basket of makeup costs $(1+ i)$ times more and your money is $(1+r)$ times bigger, so:
+
+$$
+1 + r_{\text{real}} = \frac{1+r}{1+i} \quad \Rightarrow \quad r_{\text{real}} =
+\frac{r - i}{1+i} \approx r - i
+$$
+
+#### Example 
+- Let's use real figures.
+- 4% interest rate with 3.6% CPI inflation ( October 2026, Source: [ONS](https://www.ons.gov.uk/economy/inflationandpriceindices)) gives a real rate of:
+
+$$
+r_{\text{real}} = \frac{0.04-0.036}{1.036} = 0.39\%
+$$
+
+### Rates of return
+The idea is to know if your investment was worth it by looking at the return/profit it generated.
+- Rate of return: R = (what you got back - what you put in) / what you put in. Basically the percentage increase between what you put in and what you got back.
+- IRR (internal rate of return): the interest rate that makes the investment break even. Basically what money you put in = what you received back measured in present value. 
+
+
 
 ## My example
 
