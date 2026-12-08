@@ -173,7 +173,7 @@ $$
 
 #### Example 
 - Let's use real figures.
-- 4% interest rate with 3.6% CPI inflation ( October 2026, Source: [ONS](https://www.ons.gov.uk/economy/inflationandpriceindices)) gives a real rate of:
+- 4% interest rate with 3.6% CPI inflation (October 2026, Source: [ONS](https://www.ons.gov.uk/economy/inflationandpriceindices)) gives a real rate of:
 
 $$
 r_{\text{real}} = \frac{0.04-0.036}{1.036} = 0.39\%
@@ -187,9 +187,67 @@ The idea is to know if your investment was worth it by looking at the return/pro
 
 
 ## My example
+Lana Del Rey's Stove tour is coming up in 2030. A ticket today in 2026 costs £121. You currently have £116 ($P$) saved and have the choice to put it into one of two accounts, A and B.
 
-A situation you made up (your own numbers, not the ones in the lecture
-notes), worked step by step.
+- Account A offers: $r$ = 4.7%, paid monthly ($n$ = 12)
+- Account B offers: $r$ = 4.85%, paid yearly ($n$ = 1)
+
+- The ticket prices rise with general CPI inflation, which is currently 3.6% (October 2026, Source: [ONS](https://www.ons.gov.uk/economy/inflationandpriceindices)).
+- $T$ = 4.
+
+Let's calculate the effective rates for each account.
+- The effective rate formula:
+
+$$
+r_{\text{eff}} = \left(1+\frac{r}{n}\right)^n - 1
+$$
+
+- The effective rate for account A:
+
+$$
+r_{\text{eff}} = \left(1+\frac{0.047}{12}\right)^{12} - 1 = 4.80\%
+$$
+
+- The effective rate for account B:
+
+$$
+r_{\text{eff}} = \left(1+\frac{0.0485}{1}\right)^{1} - 1 = 4.85\%
+$$
+
+Account B has a better $r_{\text{eff}}$ by 0.05 percentage points.
+
+Let's calculate the ticket cost in 4 years.
+
+- The ticket price in 2030:
+
+$$
+121 \times 1.036^{4} = \text{£}139.39
+$$
+
+Let's calculate how much you have after 4 years.
+
+- Savings after 4 years for account A:
+
+$$
+P\left(1+\frac{r}{n}\right)^{nT} = 116\left(1+\frac{0.047}{12}\right)^{12 \times 4} = \text{£}139.94
+$$
+
+- Savings after 4 years for account B:
+
+$$
+P\left(1+\frac{r}{n}\right)^{nT} = 116\left(1+\frac{0.0485}{1}\right)^{1 \times 4} = \text{£}140.19
+$$
+
+We can afford the ticket with both accounts. Account A by 55p and Account B by 80p. Account B is the winning account.
+
+Let's calculate the real rate of the winning account B:
+
+$$
+r_{\text{real}} = \frac{r - i}{1+i} = \frac{0.0485 - 0.036}{1+0.036} = 1.21\%
+$$
+
+- All this tells you is that your savings grew 1.21% a year faster than ticket inflation.
+- Although we beat the ticket inflation, it was only by 80p.
 
 ## Solved exercises
 
