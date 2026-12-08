@@ -98,15 +98,15 @@ Let's use the effective rate to compare our 2 examples.
 
 - The effective rate for 4% paid yearly.
 
-$$
+```math
 r_{\text{eff}} = \left(1+\frac{0.04}{1}\right)^{1} - 1 = 4\%
-$$
+```
 
 - The effective rate for 4% paid monthly.
 
-$$
+```math
 r_{\text{eff}} = \left(1+\frac{0.04}{12}\right)^{12} - 1 = 4.07\%
-$$
+```
 
 - The monthly account is slightly better by 0.07 percentage points.
 
@@ -175,9 +175,9 @@ $$
 - Let's use real figures.
 - 4% interest rate with 3.6% CPI inflation (October 2026, Source: [ONS](https://www.ons.gov.uk/economy/inflationandpriceindices)) gives a real rate of:
 
-$$
+```math
 r_{\text{real}} = \frac{0.04-0.036}{1.036} = 0.39\%
-$$
+```
 
 ### Rates of return
 The idea is to know if your investment was worth it by looking at the return/profit it generated.
@@ -204,15 +204,15 @@ $$
 
 - The effective rate for account A:
 
-$$
+```math
 r_{\text{eff}} = \left(1+\frac{0.047}{12}\right)^{12} - 1 = 4.80\%
-$$
+```
 
 - The effective rate for account B:
 
-$$
+```math
 r_{\text{eff}} = \left(1+\frac{0.0485}{1}\right)^{1} - 1 = 4.85\%
-$$
+```
 
 Account B has a better $r_{\text{eff}}$ by 0.05 percentage points.
 
@@ -242,14 +242,104 @@ We can afford the ticket with both accounts. Account A by 55p and Account B by 8
 
 Let's calculate the real rate of the winning account B:
 
-$$
+```math
 r_{\text{real}} = \frac{r - i}{1+i} = \frac{0.0485 - 0.036}{1+0.036} = 1.21\%
-$$
+```
 
 - All this tells you is that your savings grew 1.21% a year faster than ticket inflation.
 - Although we beat the ticket inflation, it was only by 80p.
 
 ## Solved exercises
+### Exercise 1.1 (from Exercise Sheet 1)
+
+**Question:** Suppose you put £700 in a bank account with nominal interest rate 3%.
+(a) How much money will be in the account three years from now if interest is compounded (i) annually , (ii) monthly, (iii) semi-annually, (iv) continuously?
+
+(b) Find the effective interest rate for each case.
+
+(c) If inflation is 2%, find the inflation-adjusted interest rate for each case.
+
+(d) If interest is compounded semi-annually, how long until the balance reaches £1,000?
+
+**Solution:** $P = \text{£}700$, $r = 0.03$, $T = 3$.
+
+**(a)** Using $P\left(1+\frac{r}{n}\right)^{nT}$ and $Pe^{rT}$ for continuous compounding:
+
+```math
+\begin{aligned}
+\text{(i) } n=1: &\quad 700\left(1+\tfrac{0.03}{1}\right)^{1 \times 3} = \text{£}764.91 \\
+\text{(ii) } n=12: &\quad 700\left(1+\tfrac{0.03}{12}\right)^{12 \times 3} = \text{£}765.84 \\
+\text{(iii) } n=2: &\quad 700\left(1+\tfrac{0.03}{2}\right)^{2 \times 3} = \text{£}765.41 \\
+\text{(iv) } n \to \infty: &\quad 700e^{0.03 \times 3} = \text{£}765.92 \\
+\end{aligned}
+```
+
+**(b)** Using $r_{\text{eff}} = \left(1+\frac{r}{n}\right)^n - 1$ and $e^r - 1$ for continuous compounding:
+
+```math
+\begin{aligned}
+\text{(i) } &\quad (1+0.03)^1 - 1 = 3.000\% \\
+\text{(ii) } &\quad \left(1+\tfrac{0.03}{12}\right)^{12} - 1 = 3.042\% \\
+\text{(iii) } &\quad \left(1+\tfrac{0.03}{2}\right)^{2} - 1 = 3.023\% \\
+\text{(iv) } &\quad e^{0.03} - 1 = 3.045\%
+\end{aligned}
+```
+
+**(c)** Using $r_{\text{real}} = \frac{r_{\text{eff}} - i}{1+ i}$ with $i = 0.02$ and the effective rates from (b):
+
+```math
+\begin{aligned}
+\text{(i) } &\quad \frac{0.03 - 0.02}{1.02} = 0.980\% \\
+\text{(ii) } &\quad \frac{0.030416 - 0.02}{1.02} = 1.021\% \\
+\text{(iii) } &\quad \frac{0.030225 - 0.02}{1.02} = 1.002\% \\
+\text{(iv) } &\quad \frac{0.030455 - 0.02}{1.02} = 1.025\%
+\end{aligned}
+```
+
+**(d)** Solve for $T$:
+
+```math
+\begin{aligned}
+700\left(1+\tfrac{0.03}{2}\right)^{2T} &= 1000 \\
+2T \ln\left(1+\tfrac{0.03}{2}\right) &= \ln\left(\tfrac{1000}{700}\right) \\
+T &= \frac{\ln\left(\frac{1000}{700}\right)}{2\ln\left(1+\frac{0.03}{2}\right)} = 11.978 \approx 12 \text{ years}
+\end{aligned}
+```
+
+**Conclusion:** More frequent compounding marginally increases your money and inflation decreases the real rates.
+
+### Exercise 1.6 (from Exercise Sheet 1)
+
+**Question:** Credit card company A charges a 23.4% nominal rate compounded daily, B charges 23.5% compounded monthly and C charges 24.2% compounded annually. Which company offers the best deal?
+
+**Solution:** Compare effective rates using $r_{\text{eff}} = \left(1+\frac{r}{n}\right)^n - 1$:
+
+```math
+\begin{aligned}
+\text{A: } &\quad \left(1+\tfrac{0.234}{365}\right)^{365} - 1 = 26.35\% \\
+\text{B: } &\quad \left(1+\tfrac{0.235}{12}\right)^{12} - 1 = 26.20\% \\
+\text{C: } &\quad (1+0.242)^{1} - 1 = 24.20\%
+\end{aligned}
+```
+
+**Conclusion:** Since you're borrowing, company C is the best as it has the lowest effective rate 24.20\% which means you pay the least interest. Although C has the highest quoted rate, it is the cheapest as it is only compounded once a year.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Spreadsheet
 
