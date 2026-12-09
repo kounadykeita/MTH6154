@@ -48,10 +48,8 @@ $$
 ### Loans and savings
 The PV of your repayments must be equal to the loan amount, even though the raw repayments add up to more due to interest. We make the calculation easier by using a discount factor $\beta$ per period.
 
-- Here is the formula for a monthly discount factor:
-
 $$
-\beta = \frac{1}{1+r/12}
+\beta = \frac{1}{1+r/n}
 $$
 
 $$
@@ -71,6 +69,56 @@ $$
 - This is called the net present value $NPV$.
 - $f(r)$ writes the exact $NPV$ as a function of the discount rate $r$.
 - IRR is the value of $r$ where $f(r) = 0$.
+
+## My example
+You're an up-and-coming artist with offers from two music labels, Moonlight Records and National Anthem Group. 
+
+Both pay the same raw total, so which one is worth more today? 
+
+The discount rate will be 4% (the Bank of England rate from [Week 1](01-InterestRates.md)).
+
+| | Moonlight Records (A) | National Anthem Group (B) |
+|---|---|---|
+| Signing bonus today | £100,000 | £0 |
+| Royalties at the end of each year, for 5 years | £20,000 | £40,000 |
+| Raw total | £200,000 | £200,000 |
+
+The royalties are paid once a year, so we'll use a yearly discount factor:
+
+$$
+\beta = \frac{1}{1.04}
+$$
+
+The bonus is paid immediately, so it isn't discounted; the royalties use the annuity formula from the summary.
+
+$$
+PV_A = 100{,}000 + 20{,}000 \beta \frac{1-\beta^5}{1-\beta} = \text{£}189{,}036.45
+$$
+
+$$
+PV_B = 40{,}000 \beta \frac{1-\beta^5}{1-\beta} = \text{£}178{,}072.89
+$$
+
+- Moonlight Records wins by £10,964 in today's money, although both labels pay £200,000 in total.
+- This is because the bonus is received immediately, thus it's not discounted and can be invested.
+- National Anthem's money arrives later, so each payment is discounted more.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
