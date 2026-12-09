@@ -147,7 +147,7 @@ Let's use our examples:
 So far $r$ has been constant, but we know that in reality $r$ is constantly changing. 
 
 - Let $r=r(t)$ be the rate at time $t$. This is called the instantaneous rate, as it is the $r$ at that exact time and not over a time period.
-- With continuous compounding your balance at time $t$ is added up total rates we have so far, so the formula becomes:
+- With continuous compounding your balance at time $t$ uses the total of all rates added up so far, so the formula becomes:
 
 $$
 P \exp\left(\int_0^t r(s)\,ds\right)
