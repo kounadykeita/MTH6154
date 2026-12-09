@@ -324,24 +324,13 @@ T &= \frac{\ln\left(\frac{1000}{700}\right)}{2\ln\left(1+\frac{0.03}{2}\right)} 
 
 **Conclusion:** Since you're borrowing, company C is the best as it has the lowest effective rate 24.20\% which means you pay the least interest. Although C has the highest quoted rate, it is the cheapest as it is only compounded once a year.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Spreadsheet
+- My spreadsheet lets the user input different variables like principal $P$, nominal rate $r$, years $T$ and inflation $i$ in the shaded cells.
+- The table also compares the compounding frequencies, showing the effective rate, final amount and real rate for each.
+- I have included a graph that shows the effective rate flattening as $n \to \infty$.
+- I used formulas so that when the variables are changed the outputs are still correct, with sources noted for the inputs.
+- I made sure that no negative $r$, $P$ and $T$ can be inputted.
 
-[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx): what it
-does, which cells to change and what to look at.
+[01-InterestRates.xlsx](../spreadsheets/01-InterestRates.xlsx)
+
+![Week 1 spreadsheet](../images/01-InterestRates.png)
