@@ -157,7 +157,19 @@ a &= \frac{12{,}000}{\beta \frac{1-\beta^{36}}{1-\beta}} = \text{£}365.06
 - Total repayment: £365.06 x 36 = £13,142.16
 - Total interest: £13,142.16 - £12,000 = £1,142.16.
 
+## Spreadsheet
 
+- My spreadsheet lets the user input different variables like loan amount, annual rate and years in the shaded cells.
+- From the inputs, the monthly rate, discount factor $\beta$, total repayment and total interest are calculated.
+- The last table shows the opening balance, interest, payment, principal repaid and closing balance for each month.
+- I calculated the monthly repayment from my own formula from the summary and checked it against Excel's PMT function and they match.
+- I have included a graph that shows the interest and principal, we can see that each payment stays the same but interest shrinks while principal repaid grows.
+- I used formulas so that when the variables are changed the outputs are still correct, with sources noted for one of the inputs.
+- I made sure that no negative loan amount can be entered, annual rate has to be between 0% and 100% and years can only be whole and between 1 and 3 years as the schedule has 36 rows.
+
+[02-PresentValue.xlsx](../spreadsheets/02-PresentValue.xlsx)
+
+![Week 2 spreadsheet](../images/02-PresentValue.png)
 
 
 
