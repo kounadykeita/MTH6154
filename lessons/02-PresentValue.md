@@ -103,9 +103,59 @@ $$
 - This is because the bonus is received immediately, thus it's not discounted and can be invested.
 - National Anthem's money arrives later, so each payment is discounted more.
 
+## Solved exercises
 
+### Exercise 2.2 (from Exercise Sheet 2)
 
+**Question:** After graduation you have two 3-year job offers. Company A pays £65,000, £75,000 and £115,000 at the end of years 1, 2 and 3. Company B pays a £15,000 signing bonus today, then £79,000 at the end of each year. Which is better if the interest rate is 3.75% compounded (i) annually, (ii) continuously?
 
+**Solution:** Compare the present values using $PV = \sum D(t_i)\,a_i$.
+
+**(i) Annually:** $\beta = \frac{1}{1.0375} \approx 0.9639$
+
+```math
+\begin{aligned}
+PV_A &= 65{,}000\beta + 75{,}000\beta^2 + 115{,}000\beta^3 = \text{£}235{,}302.31 \\
+PV_B &= 15{,}000 + 79{,}000\beta + 79{,}000\beta^2 + 79{,}000\beta^3 = \text{£}235{,}276.57
+\end{aligned}
+```
+
+**(ii) Continuously:** $D(t) = e^{-0.0375t}$
+
+```math
+\begin{aligned}
+PV_A &= 65{,}000e^{-0.0375} + 75{,}000e^{-0.075} + 115{,}000e^{-0.1125} = \text{£}234{,}952.09 \\
+PV_B &=15{,}000 + 79{,}000\left(e^{-0.0375} + e^{-0.075} + e^{-0.1125}\right) = \text{£}234{,}978.28
+\end{aligned}
+```
+**Conclusion:**
+- Company A wins under (i) by £25.74, B wins under (ii) by £26.19.
+- The continuous discounts affect every payment especially year 3, so A loses the most from the extra discounting.
+- Company B pays the bonus immediately, which never gets affected by the discounts.
+
+### Exercise 2.3 (from Exercise Sheet 2)
+
+**Question:** You buy a car with a loan of £12,000, repaid in 36 equal monthly instalments, the first in a month's time. The interest rate is 6% compounded monthly. Calculate the monthly instalment.
+
+**Solution:** The payments are monthly so we use a monthly discount factor:
+
+$$
+\beta = \frac{1}{1+ \frac{0.06}{12}} = \frac{1}{1.005}
+$$
+
+The present value of the repayments must equal the loan:
+
+```math
+\begin{aligned}
+12{,}000 &= a\beta \frac{1-\beta^{36}}{1-\beta} \\
+a &= \frac{12{,}000}{\beta \frac{1-\beta^{36}}{1-\beta}} = \text{£}365.06
+\end{aligned}
+```
+
+**Conclusion:**
+- The monthly repayment: £365.06.
+- Total repayment: £365.06 x 36 = £13,142.16
+- Total interest: £13,142.16 - £12,000 = £1,142.16.
 
 
 
