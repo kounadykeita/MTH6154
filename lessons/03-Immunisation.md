@@ -62,6 +62,67 @@ Since customers were panicking they withdrew their deposits earlier than expecte
 
 ## My example
 
+Moonlight Records has promised an artist a £100,000 bonus in 3 years. To cover it, they buy two investments, paying out in 2 and 4 years. How much should each pay so they're Redington immune? Interest is 4%, continuously compounded.
+
+**Zero order: match the PVs.** Let $X$ and $Y$ be the PVs of the 2-year and 4-year investments.
+
+$$
+V_L = 100{,}000 e^{-0.04 \times 3} = \text{£}88{,}692.04 = X + Y
+$$
+
+**First order: match the durations.** The liability is one payment at year 3, so $\tau_L = 3$:
+
+```math
+\begin{aligned}
+\tau_A = \frac{2X + 4Y}{X + Y} &= 3 \\
+2X + 4Y &= 3X + 3Y \\
+Y &= X
+\end{aligned}
+```
+
+- $X = Y$: put the same amount of today's money into each investment.
+
+So $X = Y = \text{£}44{,}346.02$. Growing these forward gives the payouts:
+
+```math
+\begin{aligned}
+\text{2-year investment: } &\quad 44{,}346.02 e^{0.04 \times 2} = \text{£}48{,}039.47 \\
+\text{4-year investment: } &\quad 44{,}346.02 e^{0.04 \times 4} = \text{£}52{,}040.54
+\end{aligned}
+```
+**Second order: compare convexities.** With continuous compounding, convexity is the weighted average of $t^2$:
+
+```math
+\begin{aligned}
+c_L &= 3^2 = 9 \\
+c_A &= \frac{4X + 16Y}{X + Y} = \frac{20X}{2X} = 10
+\end{aligned}
+```
+
+**Conclusion:**
+- $c_A > c_L$, so all 3 conditions have been met and Moonlight Records is Redington immune.
+- The assets are spread out around 3 years, while the liability is a single payment in 3 years so the assets are more convex.
+- A small change in rates, up or down, won't leave Moonlight Records worse off.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Solved exercises
 
 ## Spreadsheet
