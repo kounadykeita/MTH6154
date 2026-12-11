@@ -140,6 +140,55 @@ c &= \frac{3^2(1500e^{-0.12}) + 4^2(1500e^{-0.16})}{V} = 12.43
 - The liability's payments come later, so it has a longer duration and higher convexity.
 - If these were your assets and liabilities, they wouldn't be immunised: the PVs don't match and neither do their durations.
 
+### Exercise 3.5 (from Exercise Sheet 3)
+
+**Question:** A company has assets paying £2m in year 1 and £14m in 2 years and liabilities of £9m due in 3 years and 4 years. The interest rate is 7.54%, compounded yearly.
+
+(a) Verify that the PVs of the assets and liabilities are equal (to 3 s.f.).
+
+(b) Estimate the durations. Is the company first-order immunised? What happens if rates change a bit?
+
+(c) Find the profit or loss (as a PV) if the rate rises to 8%.
+
+**Solution:** (all amounts in £ millions)
+
+**(a)** With $\beta = \frac{1}{1.0754}$:
+
+```math
+\begin{aligned}
+V_A &= 2\beta + 14\beta^2 = 13.97 \\
+V_L &= 9\beta^3 + 9\beta^4 = 13.97
+\end{aligned}
+```
+
+- As $V_A = V_L$, their PVs match so zero order immunisation has been met.
+
+**(b)** Check if $\tau_A = \tau_L$.
+
+- Assets pay at year 1 and year 2 so $1 < \tau_A < 2$.
+- Liabilities pay at year 3 and year 4 so $3 < \tau_L < 4$.
+
+So $\tau_A \neq \tau_L$. First order immunisation has not been met.
+
+- Liabilities have a longer duration than assets $\tau_L > \tau_A$.
+- So small change of rates don't move both PVs equally.
+- If rates rise, both PVs fall but liabilities fall more than assets, so the company is better off.
+- If rates fall, both PVs rise but liabilities rise more than assets, so the company is worse off.
+- The company is betting on rates rising.
+
+**(c)** With $\beta = \frac{1}{1.08}$:
+
+```math
+\begin{aligned}
+V_A &= 2\beta + 14\beta^2 = 13.8546 \\
+V_L &= 9\beta^3 + 9\beta^4 = 13.7598 \\
+V_A - V_L &= 0.0948 \text{ million} = \text{£}94{,}800 \text{ profit}
+\end{aligned}
+```
+
+**Conclusion:**  
+
+ - The profit matches the prediction from (b).
 
 
 ## Spreadsheet
