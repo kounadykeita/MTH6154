@@ -1,5 +1,5 @@
 # 4. Bonds
-[Back to content](../README.md)
+[Back to contents](../README.md)
 
 ## Summary
 
@@ -34,19 +34,19 @@ The bond yield is the IRR of the bond:
 - The interest rate that would make the bond fairly priced, given its issue price.
 
 $$
-P_0  = \sum{i=1}^{n} \frac{C_i}{(1+r)^{t_i}} + \frac{RP}{(1+r)^T}
+P_0  = \sum_{i=1}^{n} \frac{C_i}{(1+r)^{t_i}} + \frac{RP}{(1+r)^T}
 $$
 
 - If the yield is lower than the market interest rate, the bond is a bad investment, because you'd earn more by putting your money in the bank.
 
 ### Spot rates
 
-Interest rates depend on the term: if a lot of people want borrow for the same term, demand goes up, so the interest rate for that term rises.
+Interest rates depend on the term: if a lot of people want to borrow for the same term, demand goes up, so the interest rate for that term rises.
 
 The spot rate $s_T$ is the effective annual rate for term $T$, similar to the effective rate from [Week 1](01-InterestRates.md). It lets us fairly compare term-dependent rates.
 
 $$
-(1+s_T)^T = 1 + r_T\T \qquad D(T) = (1+s_T)^{-T}
+(1+s_T)^T = 1 + r_T T \qquad D(T) = (1+s_T)^{-T}
 $$
 
 ### Forward rates
@@ -59,7 +59,7 @@ $$
 
 ## My example
 
-## Solved exercise
+## Solved exercises
 
 ## Spreadsheet
 
