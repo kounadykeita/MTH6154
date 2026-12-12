@@ -199,8 +199,10 @@ V_A - V_L &= 0.0948 \text{ million} = \text{£}94{,}800 \text{ profit}
 - I then made another table on the right to show a graph of the net PV (assets - liabilities) at different interest rates. The curve is U-shaped and stays above zero on both sides, so Moonlight Records gains whichever way rates move, because $c_A > c_L$.
 - At 4% the curve touches zero and is flat, because the PVs and durations match there.
 
-[03-Immunisation.xlsx](../spreadsheets/03-Immunisation.x;sx)
-![Week 3 spreadsheet](..images/03-Imunisation.png)
+[03-Immunisation.xlsx](../spreadsheets/03-Immunisation.xlsx)
+
+![Week 3 spreadsheet](../images/03-Immunisation.png)
+
 
 
 
