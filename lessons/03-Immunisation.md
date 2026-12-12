@@ -193,10 +193,14 @@ V_A - V_L &= 0.0948 \text{ million} = \text{£}94{,}800 \text{ profit}
 
 ## Spreadsheet
 
+- My spreadsheet lets the user input different interest rates (only values between 0% and 100% are valid) and different cash flows in the shaded cells.
+- The table below then uses data from my Moonlight Records example to calculate the discount factors, present values, durations and convexities needed to see if it's Redington immune.
+- I then used IF formulas in Excel to show which orders hold and if all 3 hold, it shows that it's Redington immune.
+- I then made another table on the right to show a graph of the net PV (assets - liabilities) at different interest rates. The curve is U-shaped and stays above zero on both sides, so Moonlight Records gains whichever way rates move, because $c_A > c_L$.
+- At 4% the curve touches zero and is flat, because the PVs and durations match there.
 
-
-
-
+[03-Immunisation.xlsx](../spreadsheets/03-Immunisation.x;sx)
+![Week 3 spreadsheet](..images/03-Imunisation.png)
 
 
 
