@@ -59,6 +59,51 @@ $$
 
 ## My example
 
+KMakeUp issues a 3-year bond to fund a new factory. Face value £1,000, redeemable at par, 5% annual coupons (£50 a year). The market rate is 4%, the Bank of England rate from [Week 1](01-InterestRates.md). What's the fair price?
+
+| Year | 1 | 2 | 3 |
+|---|---|---|---|
+| Cash flow | £50 | £50 | £50 + £1,000 |
+
+**Fair price at 4%:** by no-arbitrage, the fair price is the PV of the cash flows:
+
+```math
+PV_{4\%} = \frac{50}{1.04} + \frac{50}{1.04^2} + \frac{1050}{1.04^3} = \text{£}1{,}027.75
+```
+
+- It's priced above £1,000 because the coupon rate (5%) is higher than the market rate (4%), so it pays more than a bank would.
+- But you pay a premium for it, so at the fair price you earn the same as the market rate.
+
+**Check: bond vs bank over 3 years** (each coupon is put in the bank at 4% when it arrives):
+
+```math
+\begin{aligned}
+\text{Bank: } &\quad 1027.75 \times 1.04^3 = \text{£}1{,}156.10 \\
+\text{Bond: } &\quad 50 \times 1.04^2 + 50 \times 1.04 + 1050 = \text{£}1{,}156.08
+\end{aligned}
+```
+
+- They're the same (apart from rounding), as no-arbitrage says they should be.
+
+**What if rates rise to 5%**
+
+```math
+PV_{5\%} = \frac{50}{1.05} + \frac{50}{1.05^2} + \frac{1050}{1.05^3} = \text{£}1{,}000.00
+```
+
+- When rates rose, the price fell (PVs fall when rates rise).
+- It's now exactly £1,000 because the coupon rate equals the market rate.
+
+**Conclusion**
+
+| Coupon rate vs market rate | Bond price |
+|---|---|
+| Coupon > market | Above face value (premium) |
+| Coupon = market | At face value (par) |
+| Coupon < market | Below face value (discount) |
+
+- So bond prices have an inverse relationship to the interest rates, which links to duration in [Week 3](03-Immunisation.md).
+
 ## Solved exercises
 
 ## Spreadsheet
