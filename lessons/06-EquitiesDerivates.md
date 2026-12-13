@@ -80,4 +80,36 @@ P = C - S(0) + Ke^{-rT} = 3.20 - 50 + 55e^{-0.04} = \text{£}6.04
 
 ## Solved exercises
 
+### Exercise 6.4 (from Exercise Sheet 6)
+
+**Question:** A stock trades at £12. European call and put options with maturity $T = 10$ and strike $K = 30$ cost £12.50 and £14.50. With continuous compounding, use put-call parity to find the interest rate.
+
+**Solution:**
+
+```math
+\begin{aligned}
+C - P &= S(0) - Ke^{-rT} \\
+e^{-rT} &= \frac{P + S(0) - C}{K} \\
+r &= \frac{\ln\left(\frac{P + S(0) - C}{K}\right)}{-T} = \frac{\ln\left(\frac{14.5 + 12 - 12.5}{30}\right)}{-10} = 7.62\%
+\end{aligned}
+```
+
+**Conclusion:** knowing three of the values lets put-call parity give the fourth, here the interest rate.
+
+### Exercise 6.2 (from Exercise Sheet 6)
+
+**Question:** Write the payoff in terms of the share price at expiry $S(T)$ of (a) a European call with strike £40 to buy 3 shares; (b) a European put with strike £100 to sell 2 shares; (c) a forward contract to sell 2 shares at $F = 80$.
+
+**Solution:**
+
+```math
+\begin{aligned}
+\text{(a) } &\quad 3\max(S(T) - 40,\ 0) \\
+\text{(b) } &\quad 2\max(100 - S(T),\ 0) \\
+\text{(c) } &\quad 2(80 - S(T))
+\end{aligned}
+```
+
+**Conclusion:** options can't go below £0 because you don't have to use them, but the forward has no max, so it can be negative. The payoffs are plotted in my spreadsheet below.
+
 ## Spreadsheet
