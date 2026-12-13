@@ -93,36 +93,45 @@ You save £116 for 4 years, but now the rate each year is stochastic: 3.7% or 6%
 ```
 
 - On average you can afford it (£0.80 to spare), but the SD of £3.08 is almost 4 times bigger than £0.80, so the savings could easily end up below the ticket price.
-- Unlike Week 1, where the rate was fixed and deterministic, it's affordable on average but not  guaranteed.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Unlike Week 1, where the rate was fixed and deterministic, it's affordable on average but not  guaranteed
 
 ## Solved exercises
 
+### Exercise 5.1 (from Exercise Sheet 5)
 
+**Question:** Next year's one-year interest rate is $R = 3\%$ with probability 0.3, or $3.5\%$ with probability 0.7. You deposit £P for that year. Find the final amount and its expected value if (a) $R$ is continuously compounded (growth factor $e^R$); (b) $R$ is an effective rate (growth factor $1 + R$).
+
+**Solution:**
+
+**(a)** The final amount is $Pe^{0.03}$ (probability 0.3) or $Pe^{0.035}$ (probability 0.7):
+
+```math
+\mathbb{E}(Pe^R) = P\left(0.3e^{0.03} + 0.7e^{0.035}\right) = 1.034070P
+```
+
+**(b)** The final amount is $1.03P$ (probability 0.3) or $1.035P$ (probability 0.7):
+
+```math
+\mathbb{E}(P(1+R)) = P\left(0.3 \times 1.03 + 0.7 \times 1.035\right) = 1.0335P
+```
+
+**Conclusion:** The two conventions give close but different answers, because they compound differently.
+
+### Exercise 5.2 (from Exercise Sheet 5)
+
+**Question:** With the same $R$, treated as a continuously compounded rate, find (a) $\mathbb{E}(R)$, (b) $e^{\mathbb{E}(R)}$, (c) $\mathbb{E}(e^R)$. (d) Should (b) and (c) be equal?
+
+**Solution:**
+
+```math
+\begin{aligned}
+\text{(a) } &\quad \mathbb{E}(R) = 0.3(0.03) + 0.7(0.035) = 0.0335 \\
+\text{(b) } &\quad e^{\mathbb{E}(R)} = e^{0.0335} = 1.034067 \\
+\text{(c) } &\quad \mathbb{E}(e^R) = 0.3e^{0.03} + 0.7e^{0.035} = 1.034070
+\end{aligned}
+```
+
+**(d)** W're dealing with non-linear functions/variables, So the position of $\mathbb{E}$ matters. Averaging first and then exponentiating won't give you the same value as doing the opposite. $e^{x}$ is a convex curve, so $\mathbb{E}[e^{R}]$ is always at least $e^{\mathbb{E}[R]}$.
 
 
 ## Spreadsheet
