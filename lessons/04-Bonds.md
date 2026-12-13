@@ -78,12 +78,12 @@ PV_{4\%} = \frac{50}{1.04} + \frac{50}{1.04^2} + \frac{1050}{1.04^3} = \text{£}
 
 ```math
 \begin{aligned}
-\text{Bank: } &\quad 1027.75 \times 1.04^3 = \text{£}1{,}156.10 \\
+\text{Bank: } &\quad 1027.75 \times 1.04^3 = \text{£}1{,}156.08 \\
 \text{Bond: } &\quad 50 \times 1.04^2 + 50 \times 1.04 + 1050 = \text{£}1{,}156.08
 \end{aligned}
 ```
 
-- They're the same (apart from rounding), as no-arbitrage says they should be.
+- They're the same, as no-arbitrage says they should be.
 
 **What if rates rise to 5%**
 
