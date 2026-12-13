@@ -113,3 +113,13 @@ r &= \frac{\ln\left(\frac{P + S(0) - C}{K}\right)}{-T} = \frac{\ln\left(\frac{14
 **Conclusion:** options can't go below £0 because you don't have to use them, but the forward has no max, so it can be negative. The payoffs are plotted in my spreadsheet below.
 
 ## Spreadsheet
+
+- My spreadsheet allows the user to change the inputs: share price, strike price, call price, time to expiry (only positive values above 0 are valid for these 4 inputs) and interest rate (only values between 0% and 100% are valid).
+- I then used the formulas in the summary to calculate the forward price and put-call parity price.
+- I then checked if the put-call parity holds in rows 12 and 13. (calculating both sides separately). They were both equal, so it holds.
+- I then made a table to show the different call and put payoffs at different share prices at expiry. I then showed the profits using the payoffs (profit = payoff - price paid). I also showed the forward payoff by subtracting the forward price from the share price at expiry.
+- In my chart I showed the call, put and forward payoffs at different share prices at expiry. Only forward payoff goes into the negatives as it doesn't have a max. The call and put display hockey stick like shapes as they are bounded by 0 (i.e. they have a max).
+
+[06-EquitiesDerivatives.xlsx](../spreadsheets/06-EquitiesDerivatives.xlsx)
+
+![Week 6 spreadsheet](../images/06-EquitiesDerivatives.png)
