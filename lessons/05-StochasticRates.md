@@ -133,5 +133,18 @@ You save £116 for 4 years, but now the rate each year is stochastic: 3.7% or 6%
 
 **(d)** W're dealing with non-linear functions/variables, So the position of $\mathbb{E}$ matters. Averaging first and then exponentiating won't give you the same value as doing the opposite. $e^{x}$ is a convex curve, so $\mathbb{E}[e^{R}]$ is always at least $e^{\mathbb{E}[R]}$.
 
-
 ## Spreadsheet
+
+- The user can change the inputs: Deposit (only positive values are valid) , Years (only whole numbers between 1 and 10 are valid), Low rate (only values between 0% and 100% are valid), High rate (only values between 0% and 100% are valid), Probability of high rate (only values between 0 and 1 are valid) and Ticket price (only positive values are valid).
+- I then used the formulas in the summary to calculate $\mu$, $\mathbb{E}[R^2]$, $\sigma^2$ expected savings and SD of savings.
+- In the third table I then showed the final savings, probability using excel's COMBIN formula and affordability using excel's IF formula.
+- To check if my results were correct in my second table I made sure that the mean and SD calculated from the table matched the summary formulas.
+- There is only 68.75% chance of affording the ticket, although the expected savings cover it.
+- This shows that the expected value may suggest that we can afford it, but again because the interest rates are stochastic this may not hold.
+- I then made a chart to show the probability of each possible savings outcome. The red bars are the ones you can't afford the ticket price at.
+- Bar height = probability of that final amount. So the tallest one was £140.16 with a probability of 37.5%
+- My chart only uses rows 18-22 so if a user changes the years to anything other than 4 then the chart won't show all the outcomes correctly.
+
+[05-StochasticRates.xlsx](../spreadsheets/05-StochasticRates.xlsx)
+
+![Week 5 spreadsheet](../images/05-StochasticRates.png)
