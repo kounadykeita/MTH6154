@@ -55,6 +55,29 @@ $$
 
 ## My example
 
+KMakeUp (from [Week 4](04-Bonds.md)) shares trade at £50. European call and put options have strike £55, expire in 1 year, and $r$ = 4% (continuous, the Bank of England rate). The call costs £3.20.
+
+**Fair forward price:**
+
+```math
+F = S(0)e^{rT} = 50e^{0.04} = \text{£}52.04
+```
+
+**Put price from put-call parity:**
+
+```math
+P = C - S(0) + Ke^{-rT} = 3.20 - 50 + 55e^{-0.04} = \text{£}6.04
+```
+
+**Payoffs at expiry:**
+
+| Share price at expiry | Call payoff | Put payoff |
+|---|---|---|
+| £45 | $\max(45-55,\,0) = \text{£}0$ | $\max(55-45,\,0) = \text{£}10$ |
+| £65 | $\max(65-55,\,0) = \text{£}10$ | $\max(55-65,\,0) = \text{£}0$ |
+
+**Conclusion:** the call pays off when the share rises above K, the put when it falls below; and profit = payoff-price paid, e.g. the call at £65 makes £6.80 profit.
+
 ## Solved exercises
 
 ## Spreadsheet
