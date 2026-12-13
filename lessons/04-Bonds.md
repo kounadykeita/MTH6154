@@ -106,6 +106,117 @@ PV_{5\%} = \frac{50}{1.05} + \frac{50}{1.05^2} + \frac{1050}{1.05^3} = \text{£}
 
 ## Solved exercises
 
+### Exercise 4.6 (from Exercise Sheet 4)
+
+**Question:** The no-arbitrage price of 1,000 zero-coupon bonds with maturity 1 year is £931 and of 1,000 zero-coupon bonds with maturity 3 years is £785. Calculate:
+
+(a) the spot rates $s_1$ and $s_3$.
+
+(b) the 2-year forward rate $f_{1,3}$.
+
+**Solution:** The price of one unit zero-coupon bond is its discount factor: $V_1 = 0.931$ and $V_3 = 0.785$
+
+**(a)** Using $V_T = (1+s_T)^{-T}$:
+
+```math
+\begin{aligned}
+V_1 = \frac{1}{1+s_1} &\quad\Rightarrow\quad s_1 = \frac{1}{V_1} - 1 = 7.41\% \\
+V_3 = \frac{1}{(1+s_3)^3} &\quad\Rightarrow\quad s_3 = \sqrt[3]{\frac{1}{V_3}} - 1 = 8.40\%
+\end{aligned}
+```
+
+**(b)** Using the spot-forward relationship:
+
+```math
+\begin{aligned}
+(1+s_3)^3 &= (1+s_1)(1+f_{1,3})^2 \\
+f_{1,3} &= \sqrt{\frac{(1+s_3)^3}{1+s_1}} - 1 = 8.90\%
+\end{aligned}
+```
+
+**Conclusion:**
+
+Zero-coupon bond price give us spot rates directly and the spot rates then fix the forward rate.
+
+### Exercise 4.5 (from Exercise Sheet 4)
+
+**Question:** The 1, 2 and 3-year LIBOR rates are 3.5%, 4% and 4.7%, and the forward rates are $f_{3,5} = 5\%$ and $f_{4,5} = 4.9\%$. Calculate:
+
+(a) $s_1$, $s_2$, $s_3$ and $f_{3,4}$.
+
+(b) $s_4$.
+
+(c) the PV of two payments of £100 after 3 and 4 years.
+
+**Solution:**
+
+**(a)** Using $(1+s_T)^T = 1 + r_T T$
+
+```math
+\begin{aligned}
+s_1 &= 3.5\% \\
+(1+s_2)^2 = 1 + 0.04 \times 2 &\quad\Rightarrow\quad s_2 = 3.92\% \\
+(1+s_3)^3 = 1 + 0.047 \times 3 &\quad\Rightarrow\quad s_3 = 4.49\%
+\end{aligned}
+```
+
+Lending from year 3 to 5 must give the same as lending from 3 to 4, then 4 to 5:
+
+```math
+\begin{aligned}
+(1+f_{3,5})^2 &= (1+f_{3,4})(1+f_{4,5}) \\
+f_{3,4} &= \frac{(1.05)^2}{1.049} - 1  = 5.10\%
+\end{aligned}
+```
+
+**(b)**
+
+```math
+\begin{aligned}
+(1+s_4)^4 &= (1+s_3)^3(1+f_{3,4}) \\
+s_4 &= \sqrt[4]{(1+s_3)^3(1+f_{3,4})} - 1 = 4.65\%
+\end{aligned}
+```
+
+**(c)** Discount each payment with its own spot rate:
+
+```math
+PV = \frac{100}{(1+s_3)^3} + \frac{100}{(1+s_4)^4} = 87.64 + 83.39 = \text{£}171.03
+```
+
+**Conclusion:** 
+
+Each payment is discounted with the spot rate for its own term, not one single interest rate.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Spreadsheet
 
 
