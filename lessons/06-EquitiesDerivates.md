@@ -120,6 +120,6 @@ r &= \frac{\ln\left(\frac{P + S(0) - C}{K}\right)}{-T} = \frac{\ln\left(\frac{14
 - I then made a table to show the different call and put payoffs at different share prices at expiry. I then showed the profits using the payoffs (profit = payoff - price paid). I also showed the forward payoff by subtracting the forward price from the share price at expiry.
 - In my chart I showed the call, put and forward payoffs at different share prices at expiry. Only forward payoff goes into the negatives as it doesn't have a max. The call and put display hockey stick like shapes as they are bounded by 0 (i.e. they have a max).
 
-[06-EquitiesDerivatives.xlsx](../spreadsheets/06-EquitiesDerivates.xlsx)
+[06-EquitiesDerivatives.xlsx](../spreadsheets/06-EquitiesDerivatives.xlsx)
 
 ![Week 6 spreadsheet](../images/06-EquitiesDerivatives.png)
