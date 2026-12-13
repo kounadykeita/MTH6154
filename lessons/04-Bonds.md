@@ -188,37 +188,18 @@ PV = \frac{100}{(1+s_3)^3} + \frac{100}{(1+s_4)^4} = 87.64 + 83.39 = \text{£}17
 
 Each payment is discounted with the spot rate for its own term, not one single interest rate.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## Spreadsheet
 
+- The user can change the face value, coupon rate, market interest rate, years to expiry (1 to 10, as the table has 10 rows) and market price in the shaded cells. I used data validation so only sensible values can be entered (e.g. rates between 0% and 100%).
+- I calculated the fair price myself by adding up the PVs in the cash-flow table, then checked it against Excel's PV function, and they show the same value.
+- The sheet labels the bond as a premium, par or discount bond, depending on whether the fair price is above, equal to or below the face value.
+- The yield (found with Excel's RATE function) is the interest rate that would make the bond fairly priced at the market price. If the yield is greater than or equal to the market rate, it's a good investment.
+- The bond vs bank check shows the value after T years of putting the fair price in the bank, versus buying the bond and reinvesting the coupons. They're equal because at the fair price the yield equals the market rate.
+- The chart shows how the bond price is affected by the market interest rate: they have an inverse relationship, so as rates go up the bond price goes down. The curve bends (it's convex): the price drops get smaller as rates rise. If you try Years = 10, the curve gets steeper (the price is more sensitive to rates, because of the longer duration) and bends more (more convex).
+
+[04-Bonds.xlsx](../spreadsheets/04-Bonds.xlsx)
+
+![Week 4 spreadsheet](../images/04-Bonds.png)
 
 
 
