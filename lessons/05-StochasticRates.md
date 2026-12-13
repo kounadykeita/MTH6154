@@ -61,6 +61,62 @@ $$
 
 ## My example
 
+Back to Lana's Stove Tour from [Week 1](01-InterestRates.md): 
+
+You save £116 for 4 years, but now the rate each year is stochastic: 3.7% or 6%, each with probability 0.5, independent each year. The ticket will cost £139.39.
+
+**Mean and variance of the yearly rate:**
+
+```math
+\begin{aligned}
+\mu = \mathbb{E}[R] &= 0.5(0.037) + 0.5(0.06) = 4.85\% \\
+\mathbb{E}[R^2] &= 0.5(0.037^2) + 0.5(0.06^2) = 0.0024845 \\
+\sigma^2 &= \mathbb{E}[R^2] - \mu^2 = 0.00013225
+\end{aligned}
+```
+
+**Expected savings after 4 years:**
+
+```math
+\mathbb{E}(PS_4) = 116(1.0485)^4 = \text{£}140.19
+```
+
+- This is the same as Account B in Week 1, because the mean rate is the same 4.85%.
+
+**How much could it vary?**
+
+```math
+\begin{aligned}
+\text{Var}(PS_4) &= 116^2\left(\left(1.0485^2 + 0.00013225\right)^4 - 1.0485^8\right) = 9.46 \\
+\text{SD} &= \sqrt{9.46} = \text{£}3.08
+\end{aligned}
+```
+
+- On average you can afford it (£0.80 to spare), but the SD of £3.08 is almost 4 times bigger than £0.80, so the savings could easily end up below the ticket price.
+- Unlike Week 1, where the rate was fixed and deterministic, it's affordable on average but not  guaranteed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
