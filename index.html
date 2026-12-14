@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kounady Keita · Financial Mathematics Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,500;1,700&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    /* ===== ZINE PALETTE: swap these to change the whole look ===== */
+    :root {
+      --red: #C42A5C;
+      --mustard: #F6BCD2;
+      --gold: #E8B93E;
+      --orange: #EC6F9E;
+      --pink: #FF4F98;
+      --cobalt: #1F3FA8;
+      --plum: #6B1D45;
+      --paper: #F3EBDD;
+      --ink: #1B1414;
+      --condensed: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+      --script: 'Playfair Display', Georgia, serif;
+      --body: 'DM Sans', Helvetica, Arial, sans-serif;
+      --mono: 'Space Mono', 'Courier New', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: var(--body); background: var(--mustard); color: var(--ink); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* film grain over everything */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: 0.18; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    /* ===== TOP STRIP: italic labels like a magazine spine ===== */
+    .strip {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 10px 28px; border-bottom: 2px solid var(--ink);
+      font-family: var(--script); font-style: italic; font-size: 1.05rem;
+    }
+    .strip b { font-family: var(--mono); font-style: normal; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* ===== MASTHEAD ===== */
+    .masthead {
+      background: var(--orange); display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 28px; border-bottom: 2px solid var(--ink);
+    }
+    .logo {
+      font-family: var(--condensed); font-size: 2.3rem; letter-spacing: -0.01em; line-height: 1; text-transform: lowercase;
+      text-shadow: 2px 0 rgba(31,63,168,0.55), -2px 0 rgba(224,51,126,0.55);
+    }
+    .masthead nav { display: flex; gap: 22px; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .masthead nav a:hover { text-decoration: underline wavy; }
+
+    /* ===== HERO: red spread ===== */
+    .hero {
+      position: relative; background: var(--red); color: var(--paper);
+      display: grid; grid-template-columns: 1fr 1.15fr 110px; min-height: 560px;
+      border-bottom: 2px solid var(--ink); overflow: hidden;
+    }
+    .hero-copy { padding: 34px 28px 30px 40px; position: relative; z-index: 2; }
+    .kicker { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .hero h1 {
+      font-family: var(--condensed); font-weight: 400; text-transform: uppercase;
+      font-size: clamp(3rem, 6.2vw, 5.4rem); line-height: 0.9; margin: 12px 0 6px;
+      text-shadow: 3px 0 rgba(31,63,168,0.7), -3px 0 rgba(224,51,126,0.6);
+      animation: glitch 6s infinite steps(1);
+    }
+    .hero h1 em { font-family: var(--script); font-style: italic; text-transform: none; font-size: 0.62em; color: #FFD6E6; text-shadow: none; display: block; margin-top: 6px; }
+    @keyframes glitch {
+      0%, 92%, 100% { transform: none; }
+      93% { transform: translateX(-3px) skewX(-4deg); }
+      95% { transform: translateX(3px); }
+    }
+
+    /* cobalt caption box, justified like a magazine pull-out */
+    .caption {
+      background: var(--cobalt); color: #fff; padding: 14px 16px; margin-top: 18px; max-width: 440px;
+      font-size: 0.95rem; line-height: 1.4; text-align: justify; text-align-last: justify;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 10px 16px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn.main { background: var(--pink); color: #fff; }
+    .stats { display: flex; gap: 26px; margin-top: 24px; }
+    .stats div { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.3; }
+    .stats strong { display: block; font-family: var(--condensed); font-weight: 400; font-size: 2.6rem; color: var(--gold); line-height: 1; }
+
+    /* ===== COLLAGE ===== */
+    .collage { position: relative; }
+    .collage .line { position: absolute; height: 1.5px; background: var(--paper); opacity: 0.7; transform-origin: left; }
+    .piece {
+      position: absolute; display: block; background: var(--paper); padding: 8px;
+      box-shadow: 6px 8px 0 rgba(0,0,0,0.35);
+      transition: transform .3s ease, z-index 0s; animation: drop .7s cubic-bezier(.2,.9,.3,1.3) both;
+    }
+    .piece img { display: block; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(0.9); }
+    .piece:hover { transform: rotate(0) scale(1.04) !important; z-index: 10; }
+    /* perforated postage-stamp edge */
+    /* perforated postage-stamp edge: dotted border in the background colour */
+    .stamp { padding: 6px; border: 7px dotted var(--red); background-clip: padding-box; }
+    .tag {
+      position: absolute; left: 10px; bottom: -14px; background: var(--ink); color: var(--paper);
+      font-family: var(--mono); font-size: 0.68rem; padding: 4px 8px; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .tape { position: absolute; width: 70px; height: 20px; background: rgba(243,235,221,0.75); top: -10px; left: 40%; transform: rotate(-6deg); }
+    @keyframes drop { from { opacity: 0; transform: translateY(-30px) rotate(var(--r)) scale(1.1); } to { opacity: 1; transform: rotate(var(--r)); } }
+
+    /* film strip */
+    .film {
+      position: absolute; left: -4%; right: -6%; bottom: 46px; height: 92px; background: var(--ink);
+      display: flex; gap: 6px; padding: 16px 8px; transform: rotate(-3deg); z-index: 4;
+      background-image:
+        radial-gradient(circle, var(--paper) 2px, transparent 2.5px),
+        radial-gradient(circle, var(--paper) 2px, transparent 2.5px);
+      background-size: 12px 8px, 12px 8px; background-position: 0 3px, 0 82px; background-repeat: repeat-x;
+    }
+    .film img { height: 100%; flex: 1; min-width: 0; object-fit: cover; filter: sepia(0.25) contrast(1.1); }
+    .film span { position: absolute; top: 1px; left: 20px; font-family: var(--mono); font-size: 8px; color: var(--gold); letter-spacing: 0.2em; }
+
+    /* vertical banner on the right edge */
+    .spine {
+      background: var(--pink); border-left: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
+    }
+    .spine span {
+      writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--condensed); font-size: 3.6rem; line-height: 1;
+      color: var(--paper); text-transform: uppercase; letter-spacing: 0.02em;
+      text-shadow: 3px 0 rgba(31,63,168,0.6);
+    }
+
+
+    /* ===== RIPPED PAPER ===== */
+    .tear-wrap { filter: drop-shadow(5px 7px 0 rgba(0,0,0,0.3)); }
+    .piece.torn { background: none; padding: 0; box-shadow: none; filter: drop-shadow(6px 8px 0 rgba(0,0,0,0.35)); }
+    .piece.torn .paper { background: var(--paper); padding: 8px 8px 26px; height: 100%; clip-path: polygon(0.0% 0.0%, 100.0% 0.0%, 100.0% 90.6%, 95.3% 94.5%, 90.3% 98.6%, 85.6% 88.6%, 82.7% 97.5%, 77.9% 92.3%, 73.6% 91.7%, 68.9% 95.6%, 63.6% 95.6%, 58.2% 97.4%, 54.7% 90.6%, 49.1% 96.1%, 45.9% 95.1%, 41.6% 93.3%, 35.7% 94.6%, 31.8% 94.7%, 27.2% 97.0%, 22.2% 98.9%, 18.9% 90.1%, 12.8% 87.2%, 9.3% 94.5%, 4.6% 91.4%, 0.0% 89.9%); }
+    .piece.torn.top .paper { padding: 26px 8px 8px; clip-path: polygon(0.0% 7.1%, 4.3% 5.2%, 9.3% 8.0%, 14.4% 9.2%, 19.0% 11.3%, 23.7% 9.1%, 26.6% 11.3%, 32.7% 11.9%, 36.5% 9.6%, 40.3% 11.0%, 45.6% 4.4%, 49.1% 11.2%, 55.5% 2.1%, 59.7% 5.9%, 62.9% 4.5%, 68.7% 11.5%, 71.8% 8.4%, 76.4% 9.6%, 81.5% 11.6%, 87.3% 7.1%, 91.9% 4.7%, 94.6% 8.2%, 100.0% 1.4%, 100.0% 100.0%, 0.0% 100.0%); }
+    .rip {
+      position: relative; z-index: 6; margin: -34px 0 -30px; height: 74px; transform: rotate(-1.2deg);
+      filter: drop-shadow(0 5px 0 rgba(0,0,0,0.25));
+    }
+    .rip div {
+      height: 100%; background: var(--paper); clip-path: polygon(0.0% 8.5%, 1.0% 15.0%, 2.3% 12.7%, 4.1% 3.2%, 5.7% 2.7%, 7.1% 3.4%, 8.1% 10.5%, 10.4% 4.5%, 11.1% 14.5%, 13.4% 13.5%, 14.2% 21.5%, 15.2% 19.2%, 16.9% 4.9%, 18.1% 8.2%, 20.4% 5.6%, 21.5% 14.8%, 22.7% 13.0%, 23.8% 3.2%, 25.4% 15.6%, 27.1% 8.3%, 28.7% 11.1%, 29.8% 17.9%, 31.7% 6.9%, 32.9% 12.5%, 34.7% 16.6%, 35.5% 21.6%, 36.7% 10.4%, 38.9% 5.0%, 40.0% 2.8%, 41.6% 17.3%, 42.9% 19.5%, 44.1% 15.9%, 45.8% 13.6%, 47.1% 18.8%, 49.1% 11.5%, 50.2% 3.2%, 51.7% 14.9%, 53.4% 18.4%, 54.0% 9.7%, 55.9% 2.5%, 57.1% 5.4%, 58.1% 3.2%, 60.3% 4.6%, 61.1% 9.8%, 63.3% 3.6%, 64.2% 13.0%, 66.2% 18.4%, 67.6% 7.6%, 68.5% 9.2%, 70.5% 21.2%, 71.0% 5.5%, 72.5% 6.7%, 74.3% 13.8%, 75.4% 2.1%, 77.0% 9.4%, 78.7% 21.1%, 80.2% 12.3%, 81.6% 15.5%, 82.3% 20.0%, 84.6% 19.5%, 86.1% 9.8%, 87.0% 4.1%, 88.7% 3.2%, 89.5% 6.2%, 91.0% 8.8%, 92.3% 2.0%, 93.9% 4.0%, 95.6% 2.5%, 97.6% 14.3%, 98.1% 7.0%, 100.0% 8.9%, 100.0% 91.9%, 98.6% 88.2%, 97.1% 90.3%, 96.0% 96.2%, 94.3% 89.2%, 92.6% 93.4%, 91.5% 83.0%, 90.3% 80.1%, 88.6% 89.1%, 87.2% 84.5%, 85.7% 92.5%, 84.6% 81.4%, 82.5% 78.1%, 80.9% 86.8%, 80.0% 88.5%, 79.1% 88.0%, 77.6% 86.4%, 75.7% 89.7%, 74.8% 85.1%, 72.8% 80.6%, 71.5% 83.2%, 69.8% 82.8%, 68.2% 83.0%, 67.6% 94.5%, 66.2% 86.7%, 64.5% 88.5%, 62.3% 97.4%, 61.5% 80.6%, 60.2% 85.0%, 59.0% 97.6%, 57.5% 80.9%, 55.3% 96.1%, 53.9% 80.5%, 53.4% 92.5%, 51.3% 86.0%, 50.4% 97.4%, 48.9% 84.7%, 47.1% 81.6%, 46.1% 93.0%, 44.5% 96.2%, 43.2% 79.7%, 41.4% 91.1%, 40.5% 94.8%, 38.2% 90.5%, 36.8% 81.9%, 35.6% 82.4%, 34.9% 97.1%, 32.8% 96.7%, 31.7% 97.1%, 29.7% 83.2%, 28.0% 78.6%, 27.2% 85.1%, 26.0% 82.5%, 24.7% 94.4%, 23.4% 95.1%, 21.1% 94.2%, 20.3% 84.6%, 18.9% 88.7%, 17.0% 81.3%, 15.9% 83.2%, 14.9% 95.3%, 12.3% 88.6%, 11.0% 88.9%, 10.5% 88.6%, 8.2% 78.5%, 6.9% 94.6%, 5.2% 84.9%, 4.3% 79.7%, 3.4% 87.3%, 1.0% 95.0%, 0.0% 85.3%);
+      display: flex; align-items: center; justify-content: space-around;
+      font-family: var(--script); font-style: italic; font-size: 1.15rem; color: var(--red);
+      background-image: repeating-linear-gradient(0deg, transparent 0 13px, rgba(196,42,92,0.12) 13px 14px);
+    }
+    .about { position: relative; }
+    .about::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 30px; background: linear-gradient(90deg, var(--plum) 54.55%, var(--paper) 54.55%);
+      clip-path: polygon(0.0% 37.1%, 1.2% 65.5%, 2.2% 40.5%, 3.4% 21.1%, 4.5% 47.8%, 5.8% 15.6%, 6.5% 15.4%, 8.0% 51.6%, 8.5% 68.9%, 10.4% 49.2%, 11.2% 19.4%, 11.8% 41.7%, 13.0% 21.4%, 14.2% 11.8%, 15.5% 36.4%, 16.9% 41.1%, 17.9% 40.0%, 19.0% 37.4%, 19.8% 69.9%, 21.5% 60.4%, 22.4% 28.9%, 23.1% 27.3%, 24.1% 56.0%, 25.5% 60.8%, 26.6% 67.5%, 28.1% 10.0%, 28.7% 64.6%, 30.0% 68.8%, 31.0% 14.4%, 32.3% 56.7%, 33.1% 15.2%, 34.3% 67.8%, 35.8% 17.1%, 36.5% 16.1%, 37.4% 57.8%, 38.6% 43.6%, 40.0% 21.4%, 41.3% 17.9%, 42.3% 17.0%, 43.3% 22.8%, 44.3% 68.3%, 45.8% 28.2%, 47.0% 22.6%, 47.7% 61.3%, 49.0% 16.0%, 50.4% 22.8%, 50.9% 56.4%, 52.1% 27.8%, 53.0% 15.4%, 54.5% 24.6%, 55.6% 32.3%, 56.6% 67.5%, 57.8% 44.5%, 59.2% 21.0%, 59.7% 64.5%, 61.4% 25.0%, 62.0% 54.4%, 63.7% 21.8%, 64.8% 62.9%, 65.6% 35.3%, 66.3% 12.3%, 68.1% 24.3%, 69.1% 25.4%, 70.3% 45.8%, 70.9% 20.5%, 72.4% 14.1%, 73.1% 43.6%, 74.7% 46.9%, 75.4% 65.0%, 76.4% 11.0%, 77.6% 36.7%, 78.5% 20.6%, 79.9% 44.3%, 80.8% 31.7%, 82.5% 68.8%, 83.5% 51.5%, 84.5% 18.4%, 85.2% 11.1%, 87.0% 52.1%, 88.1% 11.3%, 89.0% 38.9%, 90.2% 29.1%, 91.5% 14.5%, 92.3% 54.2%, 93.7% 54.2%, 94.6% 57.6%, 95.9% 31.1%, 96.8% 64.1%, 98.1% 35.0%, 99.1% 61.8%, 100.0% 44.4%, 100% 100%, 0% 100%);
+    }
+    .film i {
+      position: absolute; bottom: 1px; font-family: var(--mono); font-style: normal; font-size: 8px; color: var(--gold);
+    }
+    .film .frame { position: relative; flex: 1; min-width: 0; height: 100%; }
+    .film .frame img { width: 100%; height: 100%; }
+
+    /* ===== SECTION HEAD ===== */
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; padding: 46px 40px 18px; gap: 20px; flex-wrap: wrap; }
+    .section-head h2 { font-family: var(--condensed); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.6rem); text-transform: uppercase; line-height: 0.9; }
+    .section-head h2 em { font-family: var(--script); text-transform: none; font-size: 0.6em; color: var(--red); }
+    .section-head p { font-family: var(--mono); font-size: 0.8rem; max-width: 300px; text-align: right; }
+
+    /* ===== ISSUES GRID ===== */
+    .issues { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 34px; padding: 10px 40px 60px; }
+    .issue {
+      background: var(--paper); border: 2px solid var(--ink); padding: 12px 12px 18px; position: relative;
+      box-shadow: 7px 7px 0 var(--ink); transform: rotate(var(--r)); transition: transform .25s;
+    }
+    .issue:hover { transform: rotate(0) translateY(-4px); }
+    .issue .shot { position: relative; height: 180px; overflow: hidden; border: 2px solid var(--ink); }
+    .issue .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .issue .num {
+      position: absolute; top: -18px; right: 14px; background: var(--c); color: #fff; border: 2px solid var(--ink);
+      font-family: var(--condensed); font-size: 1.9rem; padding: 2px 12px; line-height: 1.1; z-index: 2;
+    }
+    .issue h3 { font-family: var(--condensed); font-weight: 400; text-transform: uppercase; font-size: 1.8rem; margin-top: 14px; line-height: 1; }
+    .issue h3 em { font-family: var(--script); text-transform: none; font-size: 0.7em; color: var(--c); }
+    .issue p { font-size: 0.9rem; margin: 8px 0 14px; line-height: 1.45; }
+    .issue .buttons { margin-top: 0; }
+
+    /* ===== ABOUT ===== */
+    .about { display: grid; grid-template-columns: 1.2fr 1fr; }
+    .about > div { padding: 46px 40px; }
+    .about .who { background: var(--plum); color: #fff; }
+    .about .who h2 { font-family: var(--condensed); font-weight: 400; font-size: 3.4rem; text-transform: uppercase; line-height: 0.95; }
+    .about .who h2 em { font-family: var(--script); text-transform: none; color: #FFB3D1; }
+    .about .who p { margin-top: 16px; max-width: 520px; text-align: justify; line-height: 1.55; }
+    .about .skills { background: var(--paper); border-left: 2px solid var(--ink); }
+    .about .skills h3 { font-family: var(--mono); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--red); }
+    .about ul { list-style: none; margin-top: 14px; }
+    .about li { padding: 10px 0; border-bottom: 1.5px dashed var(--ink); font-size: 0.95rem; }
+    .about li::before { content: "✶ "; color: var(--pink); }
+
+    footer { background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 0.75rem; text-align: center; padding: 18px; letter-spacing: 0.06em; }
+
+    /* ===== PHONE ===== */
+    @media (max-width: 860px) {
+      .strip span:nth-child(2) { display: none; }
+      .masthead nav { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .collage { height: 380px; }
+      .spine { display: none; }
+      .hero-copy { padding: 28px 22px; }
+      .section-head, .issues, .about > div { padding-left: 22px; padding-right: 22px; }
+      .section-head p { text-align: left; }
+      .about { grid-template-columns: 1fr; }
+      .issues { grid-template-columns: 1fr; }
+      .about .skills { border-left: none; border-top: 2px solid var(--ink); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP STRIP ===== -->
+  <div class="strip">
+    <span>Rigorous</span>
+    <span><b>Issue 01 · MTH6154 · Queen Mary University of London</b></span>
+    <span>Hand-built</span>
+  </div>
+
+  <!-- ===== MASTHEAD ===== -->
+  <header class="masthead">
+    <a href="#" class="logo">kounady keita</a>
+    <nav>
+      <a href="#portfolio">The models</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/kounadykeita">LinkedIn</a>
+      <a href="https://github.com/kounadykeita/MTH6154">GitHub</a>
+      <a href="classic.html">✦ Classic view</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO: the 10-second view ===== -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="kicker">Economics, Maths &amp; Stats · QMUL</span>
+      <h1>Financial Mathematics <em>the portfolio</em></h1>
+      <p class="caption">6 Excel financial models I built from scratch, from loan schedules and bond pricing to portfolio immunisation and options, each checked against Excel's own finance functions.</p>
+      <div class="buttons">
+        <a class="btn main" href="#portfolio">See the models</a>
+        <a class="btn" href="https://www.linkedin.com/in/kounadykeita">LinkedIn</a>
+        <a class="btn" href="https://github.com/kounadykeita/MTH6154">GitHub</a>
+      </div>
+      <div class="stats">
+        <div><strong>6</strong>Excel models</div>
+        <div><strong>12</strong>solved exercises</div>
+        <div><strong>6</strong>weeks of notes</div>
+      </div>
+    </div>
+
+    <!-- COLLAGE: your own spreadsheet screenshots as cut-outs -->
+    <div class="collage">
+      <div class="line" style="left:6%; top:18%; width:70%; transform:rotate(22deg)"></div>
+      <div class="line" style="left:20%; top:70%; width:75%; transform:rotate(-28deg)"></div>
+
+      <a class="piece stamp" href="spreadsheets/03-Immunisation.xlsx"
+         style="--r:-4deg; left:10%; top:6%; width:62%; height:50%; z-index:3; animation-delay:.1s">
+        <img src="images/03-Immunisation.png" alt="Redington immunisation model" style="object-position:80% 60%">
+        <span class="tag" style="top:-12px; bottom:auto; left:auto; right:12px; background:var(--pink)">Featured · Redington checker</span>
+      </a>
+      <a class="piece torn" href="spreadsheets/04-Bonds.xlsx"
+         style="--r:6deg; right:4%; top:14%; width:34%; height:30%; z-index:2; animation-delay:.25s">
+        <div class="paper"><img src="images/04-Bonds.png" alt="Bond pricing model"></div>
+        <div class="tape"></div>
+        <span class="tag">Bonds</span>
+      </a>
+      <a class="piece stamp" href="spreadsheets/06-EquitiesDerivates.xlsx"
+         style="--r:-7deg; left:2%; top:47%; width:34%; height:26%; z-index:5; animation-delay:.4s">
+        <img src="images/06-EquitiesDerivatives.png" alt="Options payoff model">
+      </a>
+      <a class="piece torn top" href="spreadsheets/05-StochasticRates.xlsx"
+         style="--r:3deg; left:46%; top:44%; width:40%; height:24%; z-index:3; animation-delay:.55s">
+        <div class="paper"><img src="images/05-StochasticRates.png" alt="Stochastic interest rate model"></div>
+        <span class="tag">Stochastic rates</span>
+      </a>
+
+      <div class="film">
+        <span>KODAK 400 · MTH6154 · WEEKS 1–6</span>
+        <div class="frame"><img src="images/01-InterestRates.png" alt="Week 1 model"><i>WK01</i></div>
+        <div class="frame"><img src="images/02-PresentValue.png" alt="Week 2 model"><i>WK02</i></div>
+        <div class="frame"><img src="images/03-Immunisation.png" alt="Week 3 model"><i>WK03</i></div>
+        <div class="frame"><img src="images/04-Bonds.png" alt="Week 4 model"><i>WK04</i></div>
+        <div class="frame"><img src="images/05-StochasticRates.png" alt="Week 5 model"><i>WK05</i></div>
+        <div class="frame"><img src="images/06-EquitiesDerivatives.png" alt="Week 6 model"><i>WK06</i></div>
+      </div>
+    </div>
+
+    <div class="spine"><span>Fin · Maths</span></div>
+  </section>
+
+  <!-- ===== RIPPED PAPER STRIP ===== -->
+  <div class="rip"><div><span>Rigorous</span><span>Hand-built</span><span>Checked to the penny</span><span>Pretty in pink</span></div></div>
+
+  <!-- ===== THE MODELS ===== -->
+  <div class="section-head" id="portfolio">
+    <h2>Six weeks, <em>six models</em></h2>
+    <p>Read the notes (written up in LaTeX) or download each working Excel model.</p>
+  </div>
+
+  <section class="issues">
+    <article class="issue" style="--r:-1.5deg; --c:var(--red)">
+      <span class="num">01</span>
+      <div class="shot"><img src="images/01-InterestRates.png" alt="Interest rates model"></div>
+      <h3>Interest rates <em>&amp; compounding</em></h3>
+      <p>Compounding, effective rates and the continuous limit, with Lana's Stove Tour savings.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://github.com/kounadykeita/MTH6154/blob/main/lessons/01-InterestRates.md">Read notes</a>
+        <a class="btn" href="spreadsheets/01-InterestRates.xlsx">Excel model</a>
+      </div>
+    </article>
+
+    <article class="issue" style="--r:1.2deg; --c:var(--cobalt)">
+      <span class="num">02</span>
+      <div class="shot"><img src="images/02-PresentValue.png" alt="Present value model"></div>
+      <h3>Present value <em>&amp; annuities</em></h3>
+      <p>Discounting, annuities and a full loan repayment schedule, plus two record deals compared.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://github.com/kounadykeita/MTH6154/blob/main/lessons/02-PresentValue.md">Read notes</a>
+        <a class="btn" href="spreadsheets/02-PresentValue.xlsx">Excel model</a>
+      </div>
+    </article>
+
+    <article class="issue" style="--r:-0.8deg; --c:var(--pink)">
+      <span class="num">03</span>
+      <div class="shot"><img src="images/03-Immunisation.png" alt="Immunisation model"></div>
+      <h3>Immunisation <em>&amp; convexity</em></h3>
+      <p>Duration, convexity and Redington immunisation, with a live check and the convexity smile.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://github.com/kounadykeita/MTH6154/blob/main/lessons/03-Immunisation.md">Read notes</a>
+        <a class="btn" href="spreadsheets/03-Immunisation.xlsx">Excel model</a>
+      </div>
+    </article>
+
+    <article class="issue" style="--r:1.6deg; --c:var(--orange)">
+      <span class="num">04</span>
+      <div class="shot"><img src="images/04-Bonds.png" alt="Bonds model"></div>
+      <h3>Bonds <em>&amp; yields</em></h3>
+      <p>Bond pricing, yield, spot and forward rates, and how bond prices move with interest rates.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://github.com/kounadykeita/MTH6154/blob/main/lessons/04-Bonds.md">Read notes</a>
+        <a class="btn" href="spreadsheets/04-Bonds.xlsx">Excel model</a>
+      </div>
+    </article>
+
+    <article class="issue" style="--r:-1.2deg; --c:var(--cobalt)">
+      <span class="num">05</span>
+      <div class="shot"><img src="images/05-StochasticRates.png" alt="Stochastic rates model"></div>
+      <h3>Stochastic <em>interest rates</em></h3>
+      <p>Random interest rates, expected values and risk, and the full distribution of my savings.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://github.com/kounadykeita/MTH6154/blob/main/lessons/05-StochasticRates.md">Read notes</a>
+        <a class="btn" href="spreadsheets/05-StochasticRates.xlsx">Excel model</a>
+      </div>
+    </article>
+
+    <article class="issue" style="--r:1deg; --c:var(--red)">
+      <span class="num">06</span>
+      <div class="shot"><img src="images/06-EquitiesDerivatives.png" alt="Equities and derivatives model"></div>
+      <h3>Equities <em>&amp; derivatives</em></h3>
+      <p>Forwards, call and put options, payoffs and put-call parity.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://github.com/kounadykeita/MTH6154/blob/main/lessons/06-EquitiesDerivatives.md">Read notes</a>
+        <a class="btn" href="spreadsheets/06-EquitiesDerivates.xlsx">Excel model</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="who">
+      <h2>Hi, I'm <em>Kounady</em></h2>
+      <p>I'm a final-year Economics, Mathematics and Statistics student at Queen Mary University of London. I built this portfolio for my Financial Mathematics module, learning each topic, writing it up in my own words and turning it into a working Excel model.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://www.linkedin.com/in/kounadykeita">Connect on LinkedIn</a>
+      </div>
+    </div>
+    <div class="skills">
+      <h3>Skills I used</h3>
+      <ul>
+        <li>Financial modelling in Excel (named cells, data validation, charts)</li>
+        <li>Checking my models against PMT, PV and RATE</li>
+        <li>Writing maths in LaTeX and Markdown</li>
+        <li>Version control with Git and GitHub</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>© 2026 Kounady Keita · Financial Mathematics Portfolio · Made with GitHub Pages</footer>
+
+</body>
+</html>
